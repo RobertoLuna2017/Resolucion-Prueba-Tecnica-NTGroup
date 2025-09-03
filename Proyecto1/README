@@ -1,0 +1,79 @@
+Prueba técnica
+Sección 1: Procesamiento y transferencia de datos
+
+1.1 Carga de información
+La información proporcionada se debe cargar en una base de datos.
+
+Yo elegiría PostgreSQL porque:
+Es relacional (ideal para mantener integridad referencial entre companies y charges).
+Permite usar tipos de datos avanzados (timestamps, decimals).
+Tiene gran soporte para consultas
+
+
+1.2 Extracción
+Para la extracción usaría Python + Pandas porque:
+
+Python es el lenguaje especificado para la prueba ademas de ser un lenguaje muy flexible para ETL.
+Pandas facilita la lectura de CSV/Excel/JSON y su transformación.
+Permite exportar a formatos eficientes como Parquet.
+
+1.3 Transformación
+El esquema propuesto es:
+
+id varchar(24) NOT NULL
+company_name varchar(130) NULL
+company_id varchar(24) NOT NULL
+amount decimal(16,2) NOT NULL
+status varchar(30) NOT NULL
+created_at timestamp NOT NULL
+updated_at timestamp NULL
+
+
+Transformaciones realizadas:
+
+Normalización de columnas: renombrar a snake_case.
+Conversión de tipos:
+
+amount → decimal con 2 decimales.
+created_at, updated_at → datetime.
+Limpieza de datos: eliminar nulos en id y company_id.
+Separación de entidades: companies y charges.
+
+
+Renombrar columnas (name → company_name, paid_at → updated_at).
+Convertir fechas a timestamp.
+Asegurar amount como decimal(16,2).
+Separar en dos tablas (companies, charges).
+
+1.4 Dispersión de la información
+Se crean dos tablas en PostgreSQL:
+
++-------------+        +-------------+
+|  companies  |        |   charges   |
++-------------+        +-------------+
+| company_id  |<------>| company_id  |
+| company_name|        | id          |
++-------------+        | amount      |
+                       | status      |
+                       | created_at  |
+                       | updated_at  |
+                       +-------------+
+                       
+Cómo usarlo
+Correr el proyecto con (python3 main.py) para generar companies.csv y charges.csv (van en la carpeta pero se generan de esta forma).
+Edita el archivo import_postgres.sql y cambia las rutas de los CSV por las de tu máquina.
+Ejecuta el script en tu base de datos PostgreSQL:
+
+psql -U tu_usuario -d tu_base -f sql/import_postgres.sql
+
+Para verifica la vista:
+
+SELECT * FROM daily_company_totals LIMIT 10;
+
+el archivo import_postgres.sql (unicado en la carpeta sql) crea las tablas, carga los CSV (companies.csv y charges.csv) y genera la vista de montos totales, solo hay que cambiar las rutas de los CSV.
+
+Nota:
+
+Verificar que se tenga instalado python, postgres, y pandas. 
+
+

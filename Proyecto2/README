@@ -1,0 +1,43 @@
+Prueba técnica
+Sección 2: Creación de una API 
+
+En esta carpeta se encuentran dos documentos con los nombres apiREST.py y app.py:
+
+El programa app.py: es una solucion del problema "calcular el numero faltante de un conjunto de los primeros 100 números naturales del cual se extrajo uno" en cual se corre de forma local en la terminal con los siguientes comandos.
+
+python app.py "numero deseado"
+
+Ejemplo:
+
+python app.py 21
+
+El programa apiREST.py: es la solucion al mismo problema pero con la estructura de ser consumido por otro servicio.
+
+para correr de forma local con el comando:
+
+python3 apiREST.py
+
+con el cual se levantara el servidor y lo dejaremos  escuchando  las solicitules.
+
+En otra terminal ingresaremos el comando
+
+curl -X POST http://127.0.0.1:5000/extraer \
+     -H "Content-Type: application/json" \
+     -d '{"numero": el numero deseado}'
+
+
+ejemplo>
+
+curl -X POST http://127.0.0.1:5000/extraer \
+     -H "Content-Type: application/json" \
+     -d '{"numero": 42}'
+
+
+Este comando se puede usar la contidad de veces deseado y nos retomara una lista con todos los numeros que han sido extraidos. Si deseamos reiniciar la prueba contamos con el comando:
+
+curl -X POST http://127.0.0.1:5000/reiniciar
+
+
+El cual reiniciara todo en 0.
+
+Nota al ejecutar el programa apiREST.py se crea el documento estado.json, este archivo carga los números guardados previamente (los que no han sido extraídos), esto permite continuar desde el último estado guardado.
